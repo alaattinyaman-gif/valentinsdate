@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine 💘</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Montserrat', sans-serif;
+  color: white;
+  text-align: center;
+  overflow: hidden;
+}
+
+.card {
+  background: rgba(255,255,255,0.15);
+  padding: 40px;
+  border-radius: 25px;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+  max-width: 360px;
+  position: relative;
+  backdrop-filter: blur(10px);
+  animation: floatText 2s ease-in-out infinite alternate;
+}
+
+@keyframes floatText {
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(-8px); }
+}
+
+h1 {
+  font-size: 28px;
+  margin-bottom: 15px;
+  animation: textPop 1s ease-out;
+}
+
+@keyframes textPop {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+p {
+  font-size: 18px;
+  margin-bottom: 30px;
+}
+
+.buttons {
+  position: relative;
+  height: 100px;
+}
+
+button {
+  font-size: 18px;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  position: absolute;
+  transition: transform 0.3s, box-shadow 0.2s;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+button:hover {
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.yes {
+  background: #4CAF50;
+  color: white;
+  left: 20px;
+  top: 20px;
+}
+
+.no {
+  background: #ff4d4d;
+  color: white;
+  right: 20px;
+  top: 20px;
+}
+
+.result {
+  margin-top: 25px;
+  font-size: 22px;
+}
+
+/* Herzregen */
+.heart {
+  position: fixed;
+  top: -10px;
+  font-size: 26px;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Herz-Spray bei Yes */
+.sparkHeart {
+  position: fixed;
+  font-size: 16px;
+  animation: spark 1s ease-out forwards;
+}
+
+@keyframes spark {
+  0% { transform: translate(0,0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--x), var(--y)) scale(0.5); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+<div class="card">
+  <h1>Be my Valentine? 💘</h1>
+  <p>I’d love to spend Valentine’s Day with you!</p>
+
+  <div class="buttons">
+    <button class="yes" onclick="yes()">Yes 💖</button>
+    <button class="no" id="noBtn">No 🙈</button>
+  </div>
+
+  <div class="result" id="result"></div>
+
+  <!-- Spotify Embed -->
+  <iframe style="margin-top:20px;border-radius:12px"
+    src="https://open.spotify.com/embed/track/4RvX0Q7FOnV0K0jueE32WL"
+    width="100%" height="80"
+    frameborder="0"
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+  </iframe>
+</div>
+
+<script>
+// Herzregen
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (20 + Math.random() * 40) + "px";
+  heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+  heart.style.opacity = Math.random() * 0.8 + 0.2;
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 5000);
+}
+
+// Herz-Spray beim Yes
+function sparkHearts() {
+  for(let i=0; i<15; i++){
+    const spark = document.createElement("div");
+    spark.className = "sparkHeart";
+    spark.innerHTML = "💖";
+    spark.style.left = (window.innerWidth/2 + 20) + "px";
+    spark.style.top = (window.innerHeight/2 - 20) + "px";
+    spark.style.setProperty('--x', (Math.random()*200-100) + 'px');
+    spark.style.setProperty('--y', (Math.random()*-200-50) + 'px');
+    document.body.appendChild(spark);
+    setTimeout(()=> spark.remove(), 1000);
+  }
+}
+
+function yes() {
+  document.getElementById("result").innerHTML = "🎉 YAY! 😍💘";
+  setInterval(createHeart, 150);
+  sparkHearts();
+}
+
+// Nein-Button weicht aus
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", () => {
+  const x = Math.random() * 200 - 100;
+  const y = Math.random() * 100 - 50;
+  noBtn.style.transform = `translate(${x}px, ${y}px)`;
+});
+</script>
+</body>
+</html>
